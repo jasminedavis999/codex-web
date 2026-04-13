@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex Browser</title>
+  <link rel="stylesheet" href="/assets/xterm.min.css">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="window-frame">
+      <header class="chrome">
+        <div class="tab-row">
+          <div class="window-controls" aria-hidden="true">
+            <span class="control control-close"></span>
+            <span class="control control-minimize"></span>
+            <span class="control control-expand"></span>
+          </div>
+
+          <div class="tab-strip" id="tab-strip"></div>
+
+          <button class="add-tab-button" id="open-launcher" type="button" aria-label="Новая вкладка">+</button>
+        </div>
+
+        <div class="status-row">
+          <div class="status-main">
+            <span class="status-path" id="status-path">Нет активной сессии</span>
+            <span class="status-badge" id="status-badge">idle</span>
+          </div>
+          <div class="status-secondary" id="status-secondary">Создайте вкладку и выберите папку, откуда запускать codex.</div>
+        </div>
+      </header>
+
+      <section class="terminal-stage">
+        <div class="terminal-sheen"></div>
+        <div class="terminal-empty" id="empty-state">
+          <p>Ни одной вкладки Codex пока нет.</p>
+          <button class="primary-button" id="empty-launcher" type="button">Открыть новую</button>
+        </div>
+        <div id="terminal"></div>
+      </section>
+    </section>
+  </main>
+
+  <section class="dialog-backdrop" id="launch-dialog" hidden>
+    <div class="dialog-panel" role="dialog" aria-modal="true" aria-labelledby="launch-title">
+      <div class="dialog-head">
+        <div>
+          <h1 id="launch-title">Новая вкладка Codex</h1>
+          <p>Выберите папку на сервере, затем запустите новый CLI-сеанс.</p>
+        </div>
+        <button class="ghost-button" id="close-launcher" type="button">Закрыть</button>
+      </div>
+
+      <div class="dialog-controls">
+        <label class="path-field">
+          <span>Папка</span>
+          <div class="path-input-row">
+            <input id="directory-path" type="text" autocomplete="off" spellcheck="false" placeholder="/root/project">
+            <button class="ghost-button" id="load-directory" type="button">Открыть</button>
+          </div>
+        </label>
+
+        <label class="root-toggle">
+          <input id="run-as-root" type="checkbox">
+          <span>Запустить от root</span>
+        </label>
+      </div>
+
+      <div class="directory-toolbar">
+        <button class="ghost-button" id="go-parent" type="button">..</button>
+        <button class="primary-button" id="select-directory" type="button">Запустить здесь</button>
+      </div>
+
+      <div class="directory-list" id="directory-list"></div>
+      <p class="dialog-message" id="dialog-message"></p>
+    </div>
+  </section>
+
+  <script src="/assets/xterm.min.js"></script>
+  <script src="/assets/xterm-addon-fit.min.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
